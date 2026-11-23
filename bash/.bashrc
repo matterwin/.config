@@ -59,3 +59,5 @@ alias wfe='explorer.exe'
 datet() {
 	touch "$(date +%F).txt"
 }
+
+printf '\e[?12h'

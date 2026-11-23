@@ -496,9 +496,9 @@ let s:p.normal.right  = [ ['#d1d1d1', '#303030', 15, 238] ]
 " a way to change other colors for other modes
 " let s:p.visual.left   = [ ['black', 'white', 142, 238], ['black', 'white', 15, 238] ]
 
-let s:p.inactive.left   = [ ['#878787', '#1c1c24', 'black', 238 ] ]
-let s:p.inactive.middle = [ ['#878787', '#1c1c24', 'black', 238 ] ]
-let s:p.inactive.right  = [ ['#878787', '#1c1c24', 'black', 238 ] ]
+let s:p.inactive.left   = [ ['#878787', '#303030', 'black', 238 ] ]
+let s:p.inactive.middle = [ ['#878787', '#303030', 'black', 238 ] ]
+let s:p.inactive.right  = [ ['#878787', '#303030', 'black', 238 ] ]
  
 " --- Tabline ---
 
@@ -1304,7 +1304,6 @@ syntax enable
 
 " " Optional overrides after loading the scheme
 autocmd ColorScheme gruvbox hi Comment ctermfg=grey
-highlight SignColumn guibg=NONE ctermbg=NONE
 
 " gets rid of bg color
 highlight Normal guibg=NONE ctermbg=NONE
@@ -1729,7 +1728,7 @@ nnoremap K <C-y>
 highlight link SignatureMarkText GruvboxBlue
 
 " 80 for blue
-hi MatchParen ctermfg=135 guifg=#BF55EC
+hi MatchParen ctermfg=135 guifg=#87AFAF
 
 " 80 electric blue
 " #D75F5F or 167
@@ -1740,33 +1739,28 @@ hi MatchParen ctermfg=135 guifg=#BF55EC
 let g:hiPairs_enable_matchParen = 1
 
 let g:hiPairs_hl_matchPair = {
-\ 'term'    : 'bold',
-\ 'cterm'   : 'bold',
-\ 'ctermfg' : '135',
-\ 'ctermbg' : 'NONE',
-\ 'gui'     : 'bold',
-\ 'guifg'   : '#BF55EC',
-\ 'guibg'   : 'NONE'
+\ 'gui'     : 'bold,undercurl',
+\ 'guifg'   : '#87AFAF',
+\ 'guisp'   : '#87AFAF',
+\ 'guibg'   : '#3C3C3C'
 \ }
 
 let g:hiPairs_hl_unmatchPair = {
-\ 'term'    : 'bold',
-\ 'cterm'   : 'bold',
-\ 'ctermfg' : 'Black',
-\ 'ctermbg' : '167',
-\ 'gui'     : 'bold',
-\ 'guifg'   : 'NONE',
-\ 'guibg'   : 'NONE'
+\ 'gui'     : 'bold,undercurl',
+\ 'guifg'   : '#D75F5F',
+\ 'guisp'   : '#D75F5F',
+\ 'guibg'   : '#3C3C3C'
 \ }
 
 highlight Comment cterm=NONE gui=NONE
 highlight Keyword cterm=NONE gui=NONE
 highlight Function cterm=NONE gui=NONE
 highlight Identifier cterm=NONE gui=NONE
-highlight SignColumn guibg=NONE ctermbg=NONE
+highlight SignColumn guifg=#87AFAF gui=bold
 highlight CursorLineNr guifg=#87AFAF gui=bold
+highlight Visual guifg=NONE guibg=#2a547d
 
-set updatetime=250
+set updatetime=150
 
 " du -b file.txt
 " du -k file.txt
@@ -2033,8 +2027,21 @@ nnoremap c? q?
 " rg --files -g '!Build/**'     - lists file cluding Build dir and its
 " children
 
-highlight SignColumn guifg=#87AFAF gui=bold
-
 set fileformats=unix,dos
 " Windows C: drive -> use CRLF
 autocmd BufNewFile,BufRead /mnt/c/* setlocal fileformat=dos
+
+" ---------------
+
+augroup BlinkCursor
+    autocmd!
+    autocmd VimEnter * silent !printf '\e[?12h'
+    autocmd InsertEnter * silent !printf '\e[?12h'
+    autocmd InsertLeave * silent !printf '\e[?12h'
+augroup END
+
+" augroup VisualList
+"     autocmd!
+"     autocmd ModeChanged *:[vV\x16]* set list
+"     autocmd ModeChanged [vV\x16]*:* set nolist
+" augroup END
