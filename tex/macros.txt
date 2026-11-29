@@ -1,4 +1,60 @@
 % ---- Macros ----
+\newcommand{\boxednote}[1]{\boxed{\text{\strut #1}}}
+\newtcblisting{inlinecode}[1][]{
+  listing only,
+  breakable,
+  colback=gray!4,
+  colframe=black!30,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=16pt,
+  coltitle=black,
+  colbacktitle=gray!10,
+  fonttitle=\footnotesize\bfseries,
+  listing options={
+    language=C++,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\bfseries\color{blue!40!black},
+    commentstyle=\itshape\color{gray},
+    stringstyle=\color{red!45!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    breaklines=true
+  },
+  #1
+}
+\newtcolorbox{myquote}{
+  colback=gray!5,
+  colframe=black!40,
+  boxrule=0.5pt,
+  arc=2pt
+}
+\newcommand{\code}[2][]{%
+  \tcbinputlisting{
+    listing file={#2},
+    listing only,
+    breakable,
+    colback=gray!4,
+    colframe=black!30,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=16pt,
+    coltitle=black,
+    colbacktitle=gray!10,
+    fonttitle=\footnotesize\bfseries,
+    listing options={
+      language=C++,
+      basicstyle=\ttfamily\footnotesize,
+      keywordstyle=\bfseries\color{blue!40!black},
+      commentstyle=\itshape\color{gray},
+      stringstyle=\color{red!45!black},
+      numbers=left,
+      numberstyle=\tiny\color{gray},
+      breaklines=true
+    },
+    #1
+  }%
+}
 \newcommand{\tidle}{\textasciitilde}
 \newcommand{\myhrule}[1]{%
   \vspace{#1}%

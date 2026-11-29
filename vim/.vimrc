@@ -726,7 +726,7 @@ inoremap ,hm \myhrule{1em}
 inoremap ,fr \frac{}{}<Left><Left><Left>
 inoremap ,su \sum_{}^{}<Left><Left><Left>
 inoremap ,in \int_{}^{}<Left><Left><Left><Left>
-inoremap ,bn \binom{}{}<Left><Left><Left>
+inoremap ,bm \binom{}{}<Left><Left><Left>
 inoremap ,ts \times
 inoremap ,ck \check{}<Left>
 inoremap ,wh \widehat
@@ -765,13 +765,14 @@ inoremap ,bA \begin{enumerate}[label=\Alph*)]<CR><CR>\end{enumerate}<Esc>kA
 inoremap ,be \begin{enumerate}<CR><CR>\end{enumerate}<Esc>kA
 inoremap ,bi \begin{itemize}<CR><CR>\end{itemize}<Esc>kA
 inoremap ,bq \begin{quote}<CR><CR>\end{quote}<Esc>kA
-inoremap ,bc \begin{center}<CR><CR>\end{center}<Esc>kA
+inoremap ,br \begin{center}<CR><CR>\end{center}<Esc>kA
 inoremap ,bv \begin{verbatim}<CR><CR>\end{verbatim}<Esc>kA
 inoremap ,cb \begin{tcolorbox}<CR><CR>\end{tcolorbox}<Esc>kA
 inoremap ,eq \begin{equation*}<CR><CR>\end{equation*}<Esc>kA
-inoremap ,bm \begin{multicols}{1}<CR><CR>\end{multicols}<Esc>kA
+inoremap ,bl \begin{multicols}{1}<CR><CR>\end{multicols}<Esc>kA
 inoremap ,ar \begin{array}<CR><CR>\end{array}<Esc>kA
 inoremap ,an \begin{align*}<CR><CR>\end{align*}<C-o>k
+inoremap ,bc \begin{inlinecode}<CR><CR>\end{inlinecode}<C-o>k
 " inoremap ,tb \textbf{}<Left>
 inoremap ,fx \fbox{}<Left>
 inoremap <C-a> \textbf{
@@ -1740,8 +1741,8 @@ let g:hiPairs_enable_matchParen = 1
 
 let g:hiPairs_hl_matchPair = {
 \ 'gui'     : 'bold,undercurl',
-\ 'guifg'   : '#87AFAF',
-\ 'guisp'   : '#87AFAF',
+\ 'guifg'   : '#BF55EC',
+\ 'guisp'   : '#BF55EC',
 \ 'guibg'   : '#3C3C3C'
 \ }
 
