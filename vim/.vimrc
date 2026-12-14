@@ -2131,7 +2131,9 @@ nnoremap [h : GitGutterPrevHunk<CR>
 " :tselect Foo -> shjow all matching atags for Foo and let you choose
 " :Tags -> fzf.vim fuzzy search through tags
 
-" find ~/.vim/plugged -type f name '*.vim' -exec sed -i 's/\r$//' {} +
+" find ~/.vim/plugged -type f -name '*.vim' -exec sed -i 's/\r$//' {} +
+" to fix ^M inside vimrc do
+" :set fileformat=unix
 
 " Plug 'wellle/context.vim'
 let g:context_enabled = 0
