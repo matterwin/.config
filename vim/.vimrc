@@ -2,8 +2,21 @@ let mapleader = " "
 set belloff=all
 set path+=**
 set wildmenu
+set scroll=5
 
+runtime ftplugin/man.vim
+
+" shortcuts
 cabbrev fd find
+cabbrev man Man
+cabbrev wq wq
+cabbrev W w
+cabbrev Q q
+cabbrev Wq wq
+cabbrev Qa qa
+cabbrev Wqa wqa
+cabbrev noh nohlsearch
+cabbrev so source %
 
 " --- commands ---
 command! Pwdc echo expand('%p') | call system('clip.exe', expand('%p'))
@@ -103,6 +116,7 @@ Plug 'farmergreg/vim-lastplace'
 Plug 'google/vim-searchindex'
 Plug 'airblade/vim-gitgutter'
 Plug 'tpope/vim-fugitive'
+Plug 'preservim/tagbar'
 Plug 'rhysd/conflict-marker.vim'
 
 " LLMs
@@ -124,6 +138,7 @@ Plug 'nathanaelkane/vim-indent-guides'
 Plug 'michaeljsmith/vim-indent-object'
 Plug 'Yggdroot/hiPairs'
 Plug 'sheerun/vim-polyglot'
+Plug 'wellle/context.vim'
 
 " Academic
 Plug 'lervag/vimtex'
@@ -1955,6 +1970,10 @@ set wildmode=longest:full,full
 set cscopeprg=gtags-cscope
 set cscopetag
 set cscopequickfix=s-,c-,d-,i-,t-,e-,f-,a-
+" if (has('cscope') && filereadable('file_path'))
+"     silent! cs add file_path
+" endif
+autocmd QuickFixCmdPost scopen copen
 
 " appends new results from prev results
 " set cscopequickfix=s+,c+,d+,i+,t+,e+,f+,a+
@@ -2046,3 +2065,89 @@ augroup END
 "     autocmd ModeChanged *:[vV\x16]* set list
 "     autocmd ModeChanged [vV\x16]*:* set nolist
 " augroup END
+
+" get rid of ^M chars after pasting
+" :%s/\r//g
+
+command! Marks call s:FzfMarks()
+function! s:FzfMarks()
+    let entries = []
+    for m in getmarklist()
+        if empty(m.file)
+            let file = bufname(m.pos[0])
+        else
+            let file = m.file
+        endif
+
+        if !empty(file)
+            call add(entries, printf('%s %d %d %s %s',
+                        \ m.mark[1:],
+                        \ m.pos[1],
+                        \ m.pos[2],
+                        \ fnamemodify(file, ':t'),
+                        \ fnamemodify(file, ':p')))
+        endif
+    endfor
+
+    call fzf#run(fzf#wrap({
+        \ 'source': entries,
+        \ 'sink': function('s:JumpToMark'),
+        \ 'options': [
+        \   '--prompt=Marks> ',
+        \   '--with-nth=1,2,3,4',
+        \   '--preview-window=up:50%'
+        \   '--preview', 'bash -c ''n=$1; start=$((n-10)); ((start<1)) && start=1; batcat --style=numbers --color=always --highlight-line"$n" --line-range "$start:$((n+20))" "$2"'' _ {2} {5}'
+        ]
+    }))
+endfunction
+
+function! s:JumpToMark(line)
+    let mark = split(a:line)[0]
+    execute 'normal! `' . mark
+endfunction
+
+nnoremap <leader>dm :Git difftool main...HEAD<CR>:GitGutterEnable<CR>
+nnoremap <leader>ds :Git difftool master...HEAD<CR>:GitGutterEnable<CR>
+
+nnoremap <leader>dm :Git difftool main...HEAD<CR>:GitGutterEnable<CR>
+
+" :Git diff main..HEAD --name-only
+
+command! GBranchFiles call setqflist(map(systemlist('git diff main...HEAD --name-only'), '{"filename": v:val, "lnum": 1}')) | copen
+
+nnoremap <leader>gt :GitGutterToggle<CR>:echo get(g:, 'gitgutter_enabled', 0) ? 'GitGutter ON' : 'GitGutter OFF'<CR>
+
+nnoremap ]h : GitGutterNextHunk<CR>
+nnoremap [h : GitGutterPrevHunk<CR>
+
+" + added line
+" ~ modified line
+" - deleted line
+
+" see unmerged files
+" git diff --name-only --diff-filter=U
+
+" :tag Foo -> jump directly to tag Foo
+" :tselect Foo -> shjow all matching atags for Foo and let you choose
+" :Tags -> fzf.vim fuzzy search through tags
+
+" find ~/.vim/plugged -type f name '*.vim' -exec sed -i 's/\r$//' {} +
+
+" Plug 'wellle/context.vim'
+let g:context_enabled = 0
+let g:context_max_height = 21
+let g:context_max_per_indent = 5
+let g:context_ellipsis_char = '·'
+
+nnoremap <leader>vc :ContextToggle<CR>
+
+" augroup SignatureMarkColor
+"     autocmd!
+"     autocmd VimEnter,ColorScheme * highlight SignatureMarkText guifg=#87AFAF gui=bold
+" augroup END
+highlight SignatureMarkText guifg=#87AFAF gui=bold
+
+nnoremap <leader>ug :e ~/.git_tips<CR>
+nnoremap <leader>,n :tnext<CR>
+nnoremap <leader>,p :tprev<CR>
+" can create shortcuts for tnext and tprev
