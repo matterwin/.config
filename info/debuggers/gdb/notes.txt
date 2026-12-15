@@ -1,0 +1,57 @@
+
+# RUNNING
+run
+continue
+quit
+kill
+
+# CALL STACK
+bt
+bt full
+info stack
+frame 0
+frame 1
+up
+down
+thread apply all bt
+thread apply all bt full
+
+# VARIABLES
+info locals
+info args
+print variable
+info registers
+info threads
+
+# SOURCE CODE / CRASH LOCATION
+list
+list main
+info source
+info line *$pc
+x/i $pc
+x/20i $pc-32
+disassemble main
+
+# REVERSE DEBUGGING
+record full
+reverse-step
+reverse-next
+reverse-continue
+
+# CRASH INVESTIGATION SEQUENCE
+bt full
+frame 0
+info line *$pc
+list
+info locals
+info args
+info registers
+thread apply all bt full
+
+# TRACE BACK THROUGH CALLERS
+up
+list
+info locals
+up
+list
+info locals

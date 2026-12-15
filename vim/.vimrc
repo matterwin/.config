@@ -3,6 +3,7 @@ set belloff=all
 set path+=**
 set wildmenu
 set scroll=5
+autocmd VimResized * set scroll=5
 
 runtime ftplugin/man.vim
 
@@ -2153,3 +2154,6 @@ nnoremap <leader>ug :e ~/.git_tips<CR>
 nnoremap <leader>,n :tnext<CR>
 nnoremap <leader>,p :tprev<CR>
 " can create shortcuts for tnext and tprev
+
+set scroll=5
+autocmd VimResized * set scroll=5

@@ -1,0 +1,170 @@
+
+.sympath C:\MyApp\Symbols;srv*C:\Symbols*https://msdl.microsoft.com/download/symbols
+.reload
+
+# CALL STACK
+k
+kb
+kp
+kv
+
+# REGISTERS
+r
+r rip
+r rsp
+r rbp
+
+# THREADS
+~
+~* k
+~* kv
+
+# SELECT STACK FRAME
+.frame 0
+.frame 1
+.frame 2
+
+# DISASSEMBLY
+u @rip
+u @rip-20 L40
+ub @rip
+
+# MEMORY
+dq @rsp
+db @rip
+
+# SYMBOLS
+lm
+lmv
+!analyze -v
+
+# SOURCE
+l
+.lines
+
+
+# useful crash investigation sequence
+!analyze -v
+.exr -1
+.ecxr
+.lines
+kn
+kv
+.frame 0
+dv
+r
+u @rip
+~* kv
+!analyze -v
+
+
+========================================
+1. STARTING / CONTROLLING EXECUTION
+========================================
+
+g                       ; Go / continue execution
+q                       ; Quit debugger
+.restart                ; Restart target
+.kill                   ; Kill target process
+
+========================================
+2. EXCEPTIONS / CRASH ANALYSIS
+========================================
+
+!analyze -v             ; Detailed crash analysis
+.exr -1                 ; Display last exception record
+.ecxr                   ; Switch to exception context
+.lastevent              ; Show last debugging event
+
+========================================
+3. CALL STACK / BACKTRACE
+========================================
+
+k                       ; Basic stack trace
+kb                      ; Stack with first three arguments
+kp                      ; Stack with full parameters
+kv                      ; Stack with additional details
+kn                      ; Stack with frame numbers
+kn 3                    ; Show only first 3 frames
+~* k                    ; Stack traces for all threads
+~* kv                   ; Detailed stacks for all threads
+
+========================================
+4. STACK FRAME NAVIGATION
+========================================
+
+.frame 0                ; Select frame 0
+.frame 1                ; Select frame 1
+.frame 2                ; Select frame 2
+.frame /c 0              ; Select frame and display context
+
+========================================
+5. SOURCE CODE NAVIGATION
+========================================
+
+.lines                  ; Enable source line information
+l                       ; Display source lines
+lsf C:\path\file.cpp    ; Load source file
+ls 225, 9               ; Display 9 lines starting at line 225
+
+========================================
+6. LOCAL VARIABLES
+========================================
+
+dv                      ; Display local variables
+dv /t                   ; Display variables with types
+
+========================================
+7. REGISTERS
+========================================
+
+r                       ; Display all registers
+r rip                   ; Instruction pointer
+r rsp                   ; Stack pointer
+r rbp                   ; Frame pointer
+
+========================================
+8. DISASSEMBLY
+========================================
+
+u @rip                  ; Disassemble at instruction pointer
+ub @rip                 ; Disassemble backward
+u @rip L20              ; Display 20 instructions
+uf module!function      ; Disassemble function
+
+========================================
+9. MEMORY INSPECTION
+========================================
+
+dq @rsp                 ; Display memory as 64-bit values
+dd @rsp                 ; Display memory as 32-bit values
+db @rsp                 ; Display memory as bytes
+da @rsp                 ; Display ASCII string
+du @rsp                 ; Display Unicode string
+
+========================================
+10. SYMBOLS / MODULES
+========================================
+
+.sympath                ; Display symbol path
+.sympath+ C:\Symbols    ; Add symbol directory
+.reload                 ; Reload symbols
+.reload /f              ; Force symbol reload
+lm                      ; List loaded modules
+lmv                     ; Detailed module information
+x module!*              ; List module symbols
+
+========================================
+11. NUMBER FORMATTING
+========================================
+
+.formats 0x4d           ; Display number in multiple formats
+
+========================================
+12. THREADS
+========================================
+
+~                       ; List threads
+~0s                     ; Switch to thread 0
+~* k                    ; Stack traces for all threads
+~* kv                   ; Detailed stack traces for all threads
